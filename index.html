@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OLL Entertainment | Jasa Layanan Musik & Live Performance</title>
+    <!-- Font dari Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Pengaturan Dasar & Tema Warna */
+        :root {
+            --bg-dark: #0f0f11;
+            --bg-card: #1a1a1f;
+            --accent: #eab308; /* Warna Emas */
+            --accent-hover: #ca8a04;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: #2d2d35;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Header / Navigasi */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 15, 17, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 24px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Tombol Utama */
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #000;
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background 0.3s, transform 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+            color: #000;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 100px 20px 60px;
+            background: linear-gradient(to bottom, rgba(15, 15, 17, 0.75), var(--bg-dark)),
+                        url('foto-utama.jpg') center/cover no-repeat;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            max-width: 800px;
+            margin-bottom: 18px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            color: #d1d5db;
+            max-width: 600px;
+            font-size: 1.1rem;
+            margin-bottom: 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* Section Umum */
+        section {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+        }
+
+        /* Grid Kartu (Layanan & Paket) */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 30px;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: var(--accent);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .card ul {
+            list-style: none;
+            margin: 18px 0 24px;
+            color: #d1d5db;
+            font-size: 0.95rem;
+        }
+
+        .card ul li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .card ul li::before {
+            content: "✓";
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .price-tag {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-top: 10px;
+            display: block;
+        }
+
+        /* Formulir Booking */
+        .booking-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 35px;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            color: #d1d5db;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #09090b;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer strong {
+            color: var(--text-main);
+        }
+
+        /* Responsif untuk Layar HP */
+        @media (max-width: 768px) {
+            nav {
+                display: none; /* Menu disederhanakan di layar HP */
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .booking-box {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">OLL <span>ENT.</span></a>
+        <nav>
+            <a href="#layanan">Layanan</a>
+            <a href="#paket">Paket</a>
+            <a href="#booking">Booking</a>
+        </nav>
+        <a href="#booking" class="btn" style="padding: 8px 18px; font-size: 0.9rem;">Booking Jadwal</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Hadirkan Nuansa Musik Terbaik untuk Acara Spesial Anda</h1>
+        <p>OLL Entertainment menyediakan jasa layanan musik profesional untuk pernikahan, event kantor, hajatan, hingga panggung hiburan di Madiun & sekitarnya.</p>
+        <div class="hero-buttons">
+            <a href="#booking" class="btn">Booking Sekarang</a>
+            <a href="#layanan" class="btn btn-outline">Lihat Layanan</a>
+        </div>
+    </section>
+
+    <!-- Layanan -->
+    <section id="layanan">
+        <div class="section-title">
+            <h2>Layanan Kami</h2>
+            <p>Pilihan format musik yang bisa disesuaikan dengan konsep acara Anda.</p>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <h3>Full Band & Akustik</h3>
+                <p>Penampilan live music elegan untuk resepsi pernikahan, gathering, kafe, dan acara formal maupun santai. Repertoar Pop, Rock, hingga Top 40.</p>
+            </div>
+            <div class="card">
+                <h3>Dangdut Koplo / Jandhut</h3>
+                <p>Hiburan musik panggung yang meriah dan interaktif untuk hajatan, tasyakuran, reuni, dan pesta rakyat bersama musisi berpengalaman.</p>
+            </div>
+            <div class="card">
+                <h3>Sound System & Alat</h3>
+                <p>Dukungan tata suara (sound system) jernih dan peralatan panggung terawat agar kualitas audio acara tetap maksimal dari awal hingga akhir.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Paket -->
+    <section id="paket">
+        <div class="section-title">
+            <h2>Pilihan Paket</h2>
+            <p>Harga fleksibel menyesuaikan durasi, jarak lokasi, dan kebutuhan panggung.</p>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <h3>Paket Akustik / Intimate</h3>
+                <span class="price-tag">Hubungi untuk Penawaran</span>
+                <ul>
+                    <li>Format 3–4 Personel (Vokal, Gitar, Cajon/Keyboard)</li>
+                    <li>Durasi tampil fleksibel (2–3 Jam)</li>
+                    <li>Bebas request lagu pilihan</li>
+                    <li>Cocok untuk Kafe, Lamaran & Gathering</li>
+                </ul>
+                <a href="#booking" class="btn btn-outline" style="width: 100%; text-align: center;">Pilih Paket Ini</a>
+            </div>
+
+            <div class="card">
+                <h3>Paket Wedding / Event</h3>
+                <span class="price-tag">Hubungi untuk Penawaran</span>
+                <ul>
+                    <li>Format Full Band / Electone Plus</li>
+                    <li>Sound system standar panggung acara</li>
+                    <li>MC / Pemandu acara (opsional)</li>
+                    <li>Cocok untuk Resepsi & Event Kantor</li>
+                </ul>
+                <a href="#booking" class="btn" style="width: 100%; text-align: center;">Pilih Paket Ini</a>
+            </div>
+
+            <div class="card">
+                <h3>Paket Spesial / Panggung</h3>
+                <span class="price-tag">Hubungi untuk Penawaran</span>
+                <ul>
+                    <li>Full Band / Jandhut Live Performance</li>
+                    <li>Sound system kapasitas besar</li>
+                    <li>Lighting & perlengkapan panggung lengkap</li>
+                    <li>Cocok untuk Hajatan Besar & Konser</li>
+                </ul>
+                <a href="#booking" class="btn btn-outline" style="width: 100%; text-align: center;">Pilih Paket Ini</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulir Booking -->
+    <section id="booking">
+        <div class="section-title">
+            <h2>Booking & Konsultasi</h2>
+            <p>Isi data di bawah ini, Anda akan langsung diarahkan ke WhatsApp admin OLL Entertainment.</p>
+        </div>
+        <div class="booking-box">
+            <form id="bookingForm" onsubmit="kirimKeWA(event)">
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap</label>
+                    <input type="text" id="nama" placeholder="Contoh: Budi Santoso" required>
+                </div>
+                <div class="form-group">
+                    <label for="tanggal">Tanggal Acara</label>
+                    <input type="date" id="tanggal" required>
+                </div>
+                <div class="form-group">
+                    <label for="lokasi">Lokasi Acara</label>
+                    <input type="text" id="lokasi" placeholder="Contoh: Gedung / Desa, Kec., Madiun" required>
+                </div>
+                <div class="form-group">
+                    <label for="paketPilihan">Pilih Layanan / Paket</label>
+                    <select id="paketPilihan" required>
+                        <option value="Akustik / Intimate">Paket Akustik / Intimate</option>
+                        <option value="Wedding / Event Full Band">Paket Wedding / Event</option>
+                        <option value="Dangdut Koplo / Jandhut">Dangdut Koplo / Jandhut</option>
+                        <option value="Sound System / Custom">Paket Spesial / Custom</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="catatan">Catatan Tambahan (Opsional)</label>
+                    <textarea id="catatan" rows="3" placeholder="Misal: Request genre lagu atau estimasi jumlah tamu"></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Kirim Permintaan via WhatsApp</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>OLL ENTERTAINMENT</strong> — Jasa Layanan Musik & Hiburan</p>
+        <p style="margin-top: 8px;">Madiun & Sekitarnya | Jawa Timur</p>
+        <p style="margin-top: 16px; font-size: 0.85rem;">&copy; 2026 OLL Entertainment. All rights reserved.</p>
+    </footer>
+
+    <!-- Script Otomatis Kirim ke WhatsApp -->
+    <script>
+        function kirimKeWA(event) {
+            event.preventDefault();
+
+            // GANTI NOMOR WHATSAPP DI BAWAH INI (gunakan format 628xxx tanpa + atau spasi)
+            const nomorWA = "6282233101723";
+
+            const nama = document.getElementById("nama").value;
+            const tanggal = document.getElementById("tanggal").value;
+            const lokasi = document.getElementById("lokasi").value;
+            const paket = document.getElementById("paketPilihan").value;
+            const catatan = document.getElementById("catatan").value || "-";
+
+            const pesan = `Halo *OLL Entertainment*, saya ingin menanyakan ketersediaan jadwal & booking:\n\n` +
+                          `• *Nama:* ${nama}\n` +
+                          `• *Tanggal:* ${tanggal}\n` +
+                          `• *Lokasi:* ${lokasi}\n` +
+                          `• *Paket:* ${paket}\n` +
+                          `• *Catatan:* ${catatan}\n\n` +
+                          `Mohon informasi selengkapnya. Terima kasih.`;
+
+            const urlWA = `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
+            window.open(urlWA, "_blank");
+        }
+    </script>
+
+</body>
+</html>
